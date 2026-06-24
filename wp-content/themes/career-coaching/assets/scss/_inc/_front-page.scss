@@ -1,0 +1,1031 @@
+@use 'config' as *;
+
+// ============================================================
+// FV（ファーストビュー）
+// ============================================================
+.fv {
+    padding-top: 112px; // header分
+    min-height: 823px;
+    position: relative;
+    overflow: hidden;
+    background-color: $color-white;
+
+    // 左上・右下の装飾（赤い三角）
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background-color: $color-primary;
+        pointer-events: none;
+    }
+
+    &::before {
+        top: 112px;
+        left: 0;
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    &::after {
+        bottom: 0;
+        right: 0;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    @include sp {
+        padding-top: 64px;
+        min-height: auto;
+
+        &::before,
+        &::after {
+            width: 140px;
+            height: 140px;
+        }
+    }
+}
+
+.fv__inner {
+    display: flex;
+    align-items: stretch;
+    min-height: 711px;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+
+    @include sp {
+        flex-direction: column;
+        min-height: auto;
+    }
+}
+
+// 写真エリア（左半分）
+.fv__photo {
+    position: relative;
+    width: 510px;
+    flex-shrink: 0;
+
+    @include sp {
+        width: 100%;
+        height: 300px;
+    }
+}
+
+.fv__person {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.fv__coachicatch {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    background-color: $color-primary;
+    color: $color-white;
+    font-weight: 700;
+    padding: 10px 16px;
+    transform: rotate(-5.4deg);
+    line-height: 1.4;
+
+    @include sp {
+        bottom: 20px;
+        font-size: 1.2rem;
+    }
+}
+
+.fv__coachicatch-main {
+    display: block;
+    font-size: 2rem;
+
+    em {
+        font-style: normal;
+        font-size: 3.6rem;
+    }
+
+    @include sp {
+        font-size: 1.6rem;
+
+        em {
+            font-size: 2.4rem;
+        }
+    }
+}
+
+.fv__coachicatch-sub {
+    display: block;
+    font-size: 2rem;
+
+    @include sp {
+        font-size: 1.6rem;
+    }
+}
+
+// テキストエリア（右半分）
+.fv__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 48px 40px 48px;
+
+    @include sp {
+        padding: 32px 20px;
+    }
+}
+
+.fv__catch {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin-bottom: 8px;
+    line-height: 1.7;
+
+    em {
+        font-style: normal;
+        color: $color-primary;
+    }
+
+    @include sp {
+        font-size: 1.6rem;
+    }
+}
+
+.fv__en {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $color-primary;
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+    position: relative;
+    padding-left: 0;
+
+    &::after {
+        content: '';
+        display: inline-block;
+        width: 80px;
+        height: 1px;
+        background-color: $color-primary;
+        vertical-align: middle;
+        margin-left: 12px;
+    }
+}
+
+.fv__heading {
+    font-size: 5.4rem;
+    font-weight: 900;
+    color: $color-text-dark;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+
+    em {
+        font-style: normal;
+        color: $color-primary;
+    }
+
+    @include sp {
+        font-size: 2.8rem;
+        margin-bottom: 24px;
+    }
+}
+
+// バッジエリア（月桂樹 + 数字）
+.fv__badges {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+
+    @include sp {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+}
+
+.fv__badge {
+    text-align: center;
+    position: relative;
+    width: 130px;
+
+    @include sp {
+        width: 100px;
+    }
+}
+
+.fv__badge-img {
+    width: 100%;
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+.fv__badge-label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $color-navy;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    margin-top: 4px;
+
+    @include sp {
+        font-size: 1.1rem;
+    }
+}
+
+.fv__badge-num {
+    font-size: 6.4rem;
+    font-weight: 900;
+    color: $color-navy;
+    line-height: 1;
+    font-family: 'Noto Serif JP', serif;
+
+    span {
+        font-size: 3.2rem;
+    }
+
+    @include sp {
+        font-size: 4rem;
+
+        span {
+            font-size: 2rem;
+        }
+    }
+}
+
+.fv__note {
+    font-size: 1.2rem;
+    color: $color-text-dark;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+// ============================================================
+// お悩みセクション
+// ============================================================
+.onayami {
+    padding: 80px 0;
+    position: relative;
+
+    @include sp {
+        padding: 60px 0;
+    }
+}
+
+.onayami__inner {
+    @include container;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+
+    @include sp {
+        flex-direction: column;
+    }
+}
+
+.onayami__bg {
+    width: 450px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @include sp {
+        width: 100%;
+        height: 240px;
+    }
+}
+
+.onayami__wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+
+    @include sp {
+        grid-template-columns: 1fr;
+    }
+}
+
+.onayami__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background-color: $color-white;
+    border: 1px solid $color-gray-medium;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.onayami__icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: $color-primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+        color: $color-white;
+        font-weight: 700;
+        font-size: 1.6rem;
+        line-height: 1;
+    }
+}
+
+// ============================================================
+// 答えセクション
+// ============================================================
+.answer {
+    background-color: $color-text-dark;
+    padding: 80px 20px;
+    text-align: center;
+
+    @include sp {
+        padding: 60px 20px;
+    }
+}
+
+.answer__inner {
+    @include container;
+}
+
+.answer__heading {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: $color-white;
+    margin-bottom: 24px;
+    line-height: 1.7;
+
+    @include sp {
+        font-size: 2rem;
+    }
+}
+
+.answer__text {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.8;
+}
+
+// ============================================================
+// アバウトセクション（プレースホルダー）
+// ============================================================
+.about {
+    padding: 80px 0;
+
+    .about__inner {
+        @include container;
+        min-height: 200px;
+    }
+}
+
+// ============================================================
+// 選ばれる理由セクション
+// ============================================================
+.reason {
+    background-color: $color-text-dark;
+    padding: 80px 0 0;
+
+    .ttl-sec-wh {
+        padding: 0 20px;
+    }
+}
+
+.reason__wrap {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding-bottom: 64px;
+
+    @include sp {
+        grid-template-columns: 1fr;
+    }
+}
+
+.reason__card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 32px;
+    min-height: 200px;
+}
+
+// ============================================================
+// サービスセクション（プレースホルダー）
+// ============================================================
+.service {
+    padding: 80px 0;
+
+    .service__inner {
+        @include container;
+        min-height: 200px;
+    }
+}
+
+// ============================================================
+// 違いセクション
+// ============================================================
+.difference {
+    background-color: $color-text-dark;
+    padding: 80px 0;
+
+    .ttl-sec-wh {
+        padding: 0 20px;
+    }
+}
+
+.difference__inner {
+    @include container;
+}
+
+.difference__lead {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    margin-bottom: 48px;
+    line-height: 1.8;
+
+    @include sp {
+        font-size: 1.4rem;
+        text-align: left;
+    }
+}
+
+.difference__chart {
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+// ============================================================
+// コーチ紹介セクション（プレースホルダー）
+// ============================================================
+.coach {
+    padding: 80px 0;
+
+    .coach__inner {
+        @include container;
+        min-height: 200px;
+    }
+}
+
+// ============================================================
+// 利用者の声セクション
+// ============================================================
+.voice {
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.voice__title {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 0 20px;
+}
+
+.voice__en {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $color-primary;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+}
+
+.voice__ja {
+    font-size: 4rem;
+    font-weight: 900;
+    color: $color-text-dark;
+
+    @include sp {
+        font-size: 2.4rem;
+    }
+}
+
+.voice__wrap {
+    display: flex;
+    gap: 24px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 1440px;
+    margin: 0 auto;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.voice__card {
+    flex: 0 0 472px;
+    scroll-snap-align: start;
+    background-color: $color-white;
+    border: 1px solid $color-gray-medium;
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+
+    @include sp {
+        flex: 0 0 300px;
+    }
+}
+
+.voice__open-quote,
+.voice__close-quote {
+    font-size: 8rem;
+    line-height: 1;
+    color: $color-primary;
+    font-weight: 900;
+    font-family: Georgia, serif;
+    position: absolute;
+}
+
+.voice__open-quote {
+    top: 0;
+    left: 16px;
+}
+
+.voice__close-quote {
+    bottom: 100px;
+    right: 16px;
+}
+
+.voice__text {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: $color-text-dark;
+    margin: 60px 0 32px;
+}
+
+.voice__person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid $color-gray-medium;
+}
+
+.voice__photo {
+    width: 77px;
+    height: 77px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: $color-gray-light;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.voice__profile {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: $color-text-dark;
+}
+
+// ============================================================
+// 料金プランセクション
+// ============================================================
+.rate {
+    padding: 80px 0;
+
+    @include sp {
+        padding: 60px 0;
+    }
+
+    .ttl-sec {
+        padding: 0 20px;
+    }
+}
+
+.rate__wrap {
+    @include container(1080px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+
+    @include sp {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rate__card {
+    border: 2px solid $color-gray-medium;
+    border-radius: 8px;
+    overflow: hidden;
+
+    &--recommended {
+        border-color: $color-primary;
+        box-shadow: 0 4px 24px rgba(230, 0, 18, 0.15);
+    }
+}
+
+.rate__card-header {
+    background-color: $color-gray-light;
+    padding: 24px 16px 16px;
+    border-bottom: 2px solid $color-gray-medium;
+
+    .rate__card--recommended & {
+        background-color: $color-primary;
+        border-bottom-color: $color-primary;
+    }
+}
+
+.rate__course-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    text-align: center;
+
+    .rate__card--recommended & {
+        color: $color-white;
+    }
+}
+
+.rate__recommend,
+.rate__price,
+.rate__specs,
+.rate__program {
+    padding: 16px;
+    border-bottom: 1px solid $color-gray-light;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.rate__recommend-label,
+.rate__program-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $color-primary;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before,
+    &::after {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 1px;
+        background-color: $color-primary;
+    }
+}
+
+.rate__recommend-list {
+    li {
+        font-size: 1.4rem;
+        color: $color-text-dark;
+        line-height: 1.6;
+        padding-left: 1em;
+        position: relative;
+        margin-bottom: 4px;
+
+        &::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: $color-primary;
+            font-weight: 700;
+        }
+    }
+}
+
+.rate__price-label {
+    font-size: 1.2rem;
+    color: $color-text-dark;
+    margin-bottom: 4px;
+}
+
+.rate__price-num {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: $color-primary;
+    line-height: 1.2;
+
+    span {
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: $color-text-dark;
+    }
+}
+
+.rate__specs {
+    display: flex;
+    gap: 12px;
+}
+
+.rate__spec {
+    flex: 1;
+    background-color: $color-gray-light;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+
+.rate__spec-label {
+    font-size: 1.2rem;
+    color: $color-text-dark;
+    margin-bottom: 4px;
+}
+
+.rate__spec-num {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: $color-primary;
+    line-height: 1;
+
+    span {
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: $color-text-dark;
+    }
+}
+
+.rate__program-base {
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+}
+
+.rate__program-plus {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $color-primary;
+    margin-bottom: 4px;
+}
+
+.rate__program-list {
+    li {
+        font-size: 1.4rem;
+        color: $color-text-dark;
+        line-height: 1.8;
+    }
+}
+
+// ============================================================
+// 返金保証セクション（プレースホルダー）
+// ============================================================
+.refund {
+    padding: 80px 0;
+    background-color: $color-gray-light;
+
+    .refund__inner {
+        @include container;
+        min-height: 200px;
+    }
+}
+
+// ============================================================
+// 無料相談でやることセクション
+// ============================================================
+.todo {
+    padding: 80px 0;
+
+    @include sp {
+        padding: 60px 0;
+    }
+
+    .ttl-sec {
+        padding: 0 20px;
+    }
+}
+
+.todo__lead {
+    text-align: center;
+    font-size: 1.6rem;
+    color: $color-text-dark;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    padding: 0 20px;
+
+    @include sp {
+        font-size: 1.4rem;
+        text-align: left;
+    }
+}
+
+.todo__wrap {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+
+    @include sp {
+        grid-template-columns: 1fr;
+    }
+}
+
+.todo__item {
+    padding: 24px 20px;
+    border-right: 1px solid $color-gray-medium;
+    position: relative;
+
+    &:last-child {
+        border-right: none;
+    }
+
+    @include sp {
+        border-right: none;
+        border-bottom: 1px solid $color-gray-medium;
+        padding: 24px 0;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+}
+
+.todo__num {
+    font-size: 7.6rem;
+    font-weight: 900;
+    color: $color-gray-light;
+    line-height: 1;
+    margin-bottom: 8px;
+    font-family: 'Noto Serif JP', serif;
+}
+
+.todo__title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    line-height: 1.5;
+    margin-bottom: 12px;
+
+    @include sp {
+        font-size: 1.6rem;
+    }
+}
+
+.todo__text {
+    font-size: 1.4rem;
+    color: $color-text-dark;
+    line-height: 1.8;
+}
+
+.todo__note {
+    font-size: 1.2rem;
+    color: $color-text-dark;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+// ============================================================
+// よくある質問セクション
+// ============================================================
+.qa {
+    padding: 80px 0;
+
+    @include sp {
+        padding: 60px 0;
+    }
+
+    .ttl-sec {
+        padding: 0 20px;
+    }
+}
+
+.qa__list {
+    @include container;
+}
+
+.qa__item {
+    border: 1px solid $color-gray-medium;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.qa__question {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 24px;
+    cursor: pointer;
+    background-color: $color-white;
+
+    @include sp {
+        padding: 16px;
+    }
+}
+
+.qa__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    span {
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: $color-white;
+        line-height: 1;
+    }
+
+    &--q {
+        background-color: $color-primary;
+    }
+
+    &--a {
+        background-color: $color-navy;
+    }
+}
+
+.qa__question-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $color-text-dark;
+    flex: 1;
+
+    @include sp {
+        font-size: 1.4rem;
+    }
+}
+
+.qa__answer {
+    padding: 0 24px 24px;
+    border-top: 1px solid $color-gray-light;
+
+    p {
+        font-size: 1.4rem;
+        color: $color-text-dark;
+        line-height: 1.8;
+        padding-top: 16px;
+    }
+
+    @include sp {
+        padding: 0 16px 16px;
+    }
+}
+
+// ============================================================
+// CTAセクション
+// ============================================================
+.cta-section {
+    background-color: $color-primary;
+    padding: 80px 20px;
+    text-align: center;
+
+    @include sp {
+        padding: 60px 20px;
+    }
+}
+
+.cta-section__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    .btn-cv {
+        max-width: 560px;
+        width: 100%;
+        font-size: 2.2rem;
+        height: 96px;
+        background-color: $color-white;
+        color: $color-line;
+
+        @include sp {
+            font-size: 1.6rem;
+            height: 72px;
+        }
+    }
+}

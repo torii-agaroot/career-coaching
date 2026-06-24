@@ -1,0 +1,30 @@
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/backup-*
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+wp-content/cache/
+wp-content/backup/
+wp-content/themes/career-coaching/_assets/css/
+wp-content/themes/career-coaching/_assets/css/style.css
+wp-content/plugins/
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Node
+node_modules/
+npm-debug.log
+
+# Composer
+vendor/
+composer.lock
+
+# Local development
+.env
+.env.local
+*.log

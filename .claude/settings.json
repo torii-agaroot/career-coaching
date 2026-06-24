@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Figma__get_variable_defs",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\assets\\\\scss\\\\_inc\\\\_front-page.scss\")",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\style.css\")",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\functions.php\")",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\index.php\")",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\header.php\")",
+      "Bash(\"c:\\\\xampp\\\\htdocs\\\\career-coaching\\\\wp-content\\\\themes\\\\career-coaching\\\\footer.php\")"
+    ]
+  }
+}

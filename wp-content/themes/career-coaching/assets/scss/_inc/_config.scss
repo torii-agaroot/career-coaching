@@ -1,0 +1,106 @@
+// ============================================================
+// カラー（Figmaバリアブルより）
+// ============================================================
+$color-primary:     #e60012; // main_color（赤）
+$color-line:        #06c755; // LINE green
+$color-text-dark:   #1a1a1a; // text_black
+$color-white:       #ffffff;
+$color-gray-light:  #f3f3f3;
+$color-gray-medium: #d9d9d9;
+$color-navy:        #000c48; // バッジ数字色
+
+// _reset.scss / 共通ファイルとの互換エイリアス
+$color-bg:   $color-white;
+$color-text: $color-text-dark;
+
+// ============================================================
+// フォント
+// ============================================================
+$font-family-base: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-base: $font-family-base; // 互換エイリアス
+
+// ============================================================
+// ブレークポイント
+// ============================================================
+$breakpoints: (
+    'sp':     767px,
+    'tablet': 768px,
+    'pc':     1024px,
+);
+
+// ============================================================
+// スペーシング
+// ============================================================
+$spacing-xs:  8px;
+$spacing-sm:  16px;
+$spacing-md:  24px;
+$spacing-lg:  32px;
+$spacing-xl:  48px;
+$spacing-xxl: 64px;
+
+// ============================================================
+// 関数
+// ============================================================
+
+// fluid-text: _reset.scss互換（シンプルにpxを返す）
+@function fluid-text($size) {
+    @return #{$size}px;
+}
+
+// ============================================================
+// ミックスイン
+// ============================================================
+
+// メディアクエリ（モバイルファースト）
+@mixin mq($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media screen and (min-width: #{map-get($breakpoints, $breakpoint)}) {
+            @content;
+        }
+    }
+}
+
+// SP only（max-width）— _reset.scss 互換
+@mixin sp {
+    @media screen and (max-width: #{map-get($breakpoints, 'sp')}) {
+        @content;
+    }
+}
+
+// SP only エイリアス
+@mixin sp-only {
+    @include sp { @content; }
+}
+
+// コンテナ（記事・セクション内コンテンツ幅）
+@mixin container($max: 968px) {
+    max-width: $max;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+// Flexbox 中央揃え
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// ホバートランジション
+@mixin hover-transition($property: all, $duration: 0.3s) {
+    transition: $property $duration ease;
+    &:hover {
+        @content;
+    }
+}
+
+// カードシャドウ
+@mixin card-shadow {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+    &:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+}

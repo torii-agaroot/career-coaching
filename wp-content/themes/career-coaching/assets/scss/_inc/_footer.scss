@@ -1,0 +1,54 @@
+@use 'config' as *;
+
+// ============================================================
+// footer
+// ============================================================
+.site-footer {
+    background-color: $color-white;
+    padding: 40px 0 0;
+}
+
+.footer-inner {
+    @include container;
+}
+
+// フッターロゴ
+.footer-logo {
+    margin-bottom: 24px;
+
+    img {
+        width: 169px;
+        height: auto;
+    }
+}
+
+// フッターナビ
+.footer-nav {
+    margin-bottom: 32px;
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+    }
+
+    &__item a {
+        font-size: 1.4rem;
+        color: $color-text-dark;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: $color-primary;
+        }
+    }
+}
+
+// コピーライト
+.footer-copyright {
+    border-top: 1px solid $color-gray-medium;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 1.2rem;
+    color: $color-text-dark;
+    background-color: $color-white;
+}
